@@ -3,7 +3,14 @@ from fastapi import FastAPI
 from honeypot.database import DB_PATH
 
 app = FastAPI(title="Honeypot API")
+from fastapi.middleware.cors import CORSMiddleware
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 @app.get("/attempts")
 def list_attempts(limit: int = 50):
     conn = sqlite3.connect(DB_PATH)
